@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Student Registration form</h1>
+    <form action="login.html" method="post" onsubmit="return validateForm()">
+    <label> Student name:</label><br>
+    <input type="text" id="name" placeholder="Enter your name" ><br><br>
+    <label> Email Address:</label><br>
+    <input type="email" id="email" placeholder="Enter your email" ><br><br>
+    <label>Mobile number:</label><br>
+    <input type="number" id="mobile" placeholder="Enter 10-digit mobile number" ><br><br>
+    <label>Age:</label><br>
+    <input type="number" id="age" placeholder="Enter your age" ><br><br>
+    <label>Password:</label><br>
+    <input type="password" id="password" placeholder="Enter your password" ><br><br>
+    <label> Confirm password:</label><br>
+    <input type="password" id="confirmPassword" placeholder="Confirm your password" ><br><br>
+    <button type="submit">Register</button>
+</form>
+<script>
+function validateForm() {
+    let name = document.getElementById("name");
+    let email = document.getElementById("email"); 
+    let mobile = document.getElementById("mobile");
+    let age = document.getElementById("age");   
+    let password = document.getElementById("password");
+    let confirmPassword = document.getElementById("confirmPassword");
+    if (name==""&& email=="" && mobile=="" && age=="" && password=="" && confirmPassword=="") {
+        alert("Please fill all the fields");
+        return false;
+    }
+    let emailPattern= /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.value)) {
+        alert("Please enter a valid email address");
+        return false;
+    }
+    let mobilePattern = /^[0-9]{10}$/;
+    if (!mobilePattern.test(mobile.value)) {
+        alert("Please enter a valid 10-digit mobile number");
+        return false;
+    }
+    let agePattern = /^[1-9][10]?$/;
+    if (age==""||age<18||age>60){
+alert("Please enter a valid age between 18 and 60");
+        return false;
+    }
+    if (password.value.length < 8) {
+        alert("Password must be at least 8 characters long");
+        return false;
+    }
+    if (password.value !== confirmPassword.value) {
+        alert("Passwords do not match");
+        return false;
+    }
+    document.getElementById("message").innerHTML = "Registration successful!";
+    document.getElementById("message").style.color = "green";
+    alert("Registration successful!");
+    return true;
+}
+</script>
+</body>
+</html>

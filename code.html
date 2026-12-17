@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Employee Directory</title>
+</head>
+<body>
+ <h2>Employee Directory</h2>
+ Select Department:
+ <select id="department" onchange="display()">
+ <option value="All">All</option>
+ <option value="IT">IT</option>
+ <option value="HR">HR</option>
+ </select>
+ <h3>Employee Records</h3>
+ <div id="records"></div>
+ <h3>Active Employees</h3>
+ <p id="names"></p>
+ <h3>Total Salary of Active Employees</h3>
+ <p id="total"></p>
+ <script>
+ const employees = [
+ { name: "Anita", id: "E101", department: "IT", salary: 50000, status:
+"Active" },
+ { name: "Rahul", id: "E102", department: "IT", salary: 42000, status:
+"Active" },
+ { name: "Sneha", id: "E103", department: "IT", salary: 38000, status: "On Leave" },
+ { name: "Kiran", id: "E104", department: "HR", salary: 30000, status:
+"Active" },
+ { name: "Divya", id: "E105", department: "HR", salary: 28000, status:
+"Active" }
+ ];
+ function display() {
+ let department = document.getElementById("department").value;
+ let result = employees.filter(e =>
+ department == "All" || e.department == department
+ );
+ let output = "";
+ result.forEach(e => {
+ output += e.name + " - " +
+ e.id + " - " +
+ e.department + " - " +
+ e.salary + " - " +
+ e.status + "<br>";
+ });
+ document.getElementById("records").innerHTML = output;
+ let active = result.filter(e => e.status == "Active");
+ let names = active.map(e => e.name);
+ document.getElementById("names").innerHTML = names.join(", ");
+ let total = active.reduce((sum, e) =>
+ sum + e.salary, 0
+ );
+ document.getElementById("total").innerHTML = total;
+ }
+ display();
+ </script>
+</body>
+</html>

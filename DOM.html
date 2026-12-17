@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+    <h2>Parking slot allocation</h2>
+    <input type="text" id="name" placeholder="enter name"><BR><BR>
+    <input type="text" id="vehicle" placeholder="enter veh number"><BR><BR>
+    <select id="type">
+        <option value="">Select vehicle type</option>
+         <option value="car">Car</option>
+          <option value="bike"> Bike</option>
+    </select><BR><BR><BR><BR>
+    <button>Allocate slot</button>
+    <p id="error"></p>
+    <div id="result"></div>
+    <script>
+        function allocateSlot() {
+            let name = document.getElementById("name").value;
+            let vehicle = document.getElementById("vehicle").value;
+            let type = document.getElementById("type").value;
+            if (name=""|| vehicle=="" || type=="") {
+                document.getElementById("error").innerHTML = "Please fill all the fields";
+                doceument.getElementById("result").innerHTML = "";
+            } else {
+              let slot ="P01";
+              
+              DOCUMENT.getElementById("error").innerHTML = "";
+              document.getElementById("result").innerHTML =
+               "<h4> parking slot allocated</h4>" +
+               "Driver Name: " + name + "<br>" +
+               vehicle + "<br>" +
+               type + "<br>"+
+               slot;
+
+                             
+
+            }
+        }
+    </script>
+</body>
+</html>

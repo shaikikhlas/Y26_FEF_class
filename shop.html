@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEasy - Online Shopping</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    header, footer { background: #2e7d32; color: white; padding: 10px; text-align: center; }
+    nav { background: #e8f5e9; padding: 10px; }
+    nav a { color: #2e7d32; margin-right: 10px; }
+    section { margin-bottom: 20px; }
+    article { border: 1px solid #ccc; padding: 10px; margin: 10px 0; }
+    img { max-width: 100%; height: auto; }
+    label { display: block; margin-top: 8px; }
+    input, select, button { padding: 5px; margin-top: 4px; }
+    button { background: #2e7d32; color: white; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ShopEasy</h1>
+  </header>
+
+  <nav aria-label="Main menu">
+    <a href="#banner">Offers</a> |
+    <a href="#categories">Categories</a> |
+    <a href="#products">Products</a> |
+    <a href="#register">Register</a>
+  </nav>
+
+  <main>
+
+  <section id="banner">
+      <h2>Big Sale - 50% Off</h2>
+      <img src="banner.jpg" alt="Monsoon sale banner: up to 50% off on electronics" width="800" height="200">
+    </section>
+
+   <section id="categories">
+      <h2>Shop by Category</h2>
+      <ul>
+        <li><a href="#products">Mobiles</a></li>
+        <li><a href="#products">Laptops</a></li>
+        <li><a href="#products">Headphones</a></li>
+      </ul>
+    </section>
+
+  <section id="products">
+      <h2>Featured Products</h2>
+
+  <article>
+        <h3>Smartphone X20</h3>
+        <picture>
+          <source media="(min-width: 800px)" srcset="phone-large.jpg">
+          <source media="(min-width: 400px)" srcset="phone-medium.jpg">
+          <img src="phone-small.jpg" alt="Smartphone X20 in black, front view" width="300" height="300">
+        </picture>
+        <p>6.5 inch display, 128 GB storage, 5000 mAh battery.</p>
+        <p><strong>&#8377;18,999</strong></p>
+        <button type="button">Add to Cart</button>
+      </article>
+
+  <article>
+        <h3>Wireless Headphones</h3>
+        <img src="headphones.jpg" alt="Black over-ear wireless headphones" width="300" height="300" loading="lazy">
+        <p>30 hour battery, noise cancelling, Bluetooth 5.3.</p>
+        <p><strong>&#8377;2,499</strong></p>
+        <button type="button">Add to Cart</button>
+      </article>
+
+  </section>
+
+  <section id="register">
+      <h2>Customer Registration</h2>
+
+  <form action="/register" method="post">
+
+  <p>
+          <label for="uname">Full Name:</label>
+          <input type="text" id="uname" name="uname" required>
+ </p>
+
+  <p>
+          <label for="uemail">Email:</label>
+          <input type="email" id="uemail" name="uemail" required>
+        </p>
+
+  <p>
+          <label for="upass">Password:</label>
+          <input type="password" id="upass" name="upass" minlength="8" required>
+        </p>
+
+  <p>
+          <label for="uphone">Phone:</label>
+          <input type="tel" id="uphone" name="uphone" pattern="[0-9]{10}" required>
+        </p>
+
+  <fieldset>
+          <legend>Preferred Category</legend>
+          <input type="radio" id="cat1" name="cat" value="mobiles" required> Mobiles  <br>
+          <input type="radio" id="cat2" name="cat" value="laptops">Laptops <br>
+        </fieldset>
+
+  <p>
+          <input type="checkbox" id="terms" name="terms" required>I agree to the terms and condition
+        </p>
+
+  <button type="submit">Register</button>
+
+  </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>@ 2026 ShopEasy. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

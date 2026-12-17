@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body onload="pageLoad()">
+
+<div class="container">
+
+<h2>HTML Intrinsic Events Demonstration</h2>
+     
+     <hr>
+     
+    <h3>1. onclick Event</h3>
+<button onclick="singleClick()">Click Me</button>
+     <p id="result1" class="output"></p>
+ <hr>
+<h3>2. ondblclick Event</h3>
+ <button ondblclick="doubleClick()">
+     Double Click Me
+    </button>
+    <p id="result2" class="output"></p>
+ 
+    <hr>
+ 
+    <h3>3. onmouseover and onmouseout Events</h3>
+ 
+    <h3 id="heading"
+        onmouseover="mouseOver()"
+        onmouseout="mouseOut()">
+        Move Mouse Over This Heading
+    </h3>
+ 
+    <p id="result3" class="output"></p>
+ 
+    <hr>
+ 
+    <h3>4. onkeydown Event</h3>
+ 
+    <input type="text"
+           onkeydown="keyDown()"
+           placeholder="Press any key">
+ 
+    <p id="result4" class="output"></p>
+ 
+    <hr>
+ 
+    <h3>5. onkeyup Event</h3>
+ 
+    <input type="text"
+           onkeyup="keyUp()"
+           placeholder="Type and release a key">
+ 
+    <p id="result5" class="output"></p>
+ 
+    <hr>
+ 
+    <h3>6. onkeypress Event (Deprecated)</h3>
+ 
+    <input type="text"
+           onkeypress="keyPress()"
+           placeholder="Press a character key">
+ 
+    <p id="result6" class="output"></p>
+ 
+    <hr>
+ 
+    <h3>7. onchange Event</h3>
+ 
+    <label>Select Course:</label>
+ 
+    <select id="course" onchange="changeCourse()">
+        <option value="">Select Course</option>
+        <option value="CSE">CSE</option>
+        <option value="ECE">ECE</option>
+        <option value="IT">IT</option>
+        <option value="AIML">AIML</option>
+    </select>
+ 
+    <p id="result7" class="output"></p>
+ 
+    <hr>
+ 
+    <h3>8. onfocus Event</h3>
+ 
+    <input type="text"
+           onfocus="focusEvent(this)"
+           placeholder="Click inside this box">
+ 
+    <p id="result8" class="output"></p>
+ 
+    <hr>
+ 
+    <h3>9. onblur Event</h3>
+ 
+    <input type="text"
+           onblur="blurEvent(this)"
+           placeholder="Click and move outside">
+ 
+    <p id="result9" class="output"></p>
+ 
+    <hr>
+ 
+    <h3>10. onsubmit Event</h3>
+ 
+    <form onsubmit="return submitForm()">
+ 
+        <label>Enter Your Name:</label>
+ 
+        <input type="text"
+               id="name"
+               placeholder="Enter name"
+               required>
+ 
+        <br><br>
+ 
+        <button type="submit">Submit</button>
+ 
+    </form>
+ 
+    <p id="result10" class="output"></p>
+ 
+</div>
+
+<script> 
+function pageLoad() {
+    alert("Page has loaded");
+}
+function buttonClick() {
+    alert("Button clicked");
+}
+// onmouseover event
+        function mouseOver() {
+            document.getElementById("heading").style.color = "red";
+            document.getElementById("result3").innerHTML =
+                "Mouse is over the heading!";
+        }
+ 
+        // onmouseout event
+        function mouseOut() {
+            document.getElementById("heading").style.color = "blue";
+            document.getElementById("result3").innerHTML =
+                "Mouse moved out!";
+        }
+ 
+        // onkeydown event
+        function keyDown() {
+            document.getElementById("result4").innerHTML =
+                "Keyboard key pressed!";
+        }
+ 
+        // onkeyup event
+        function keyUp() {
+            document.getElementById("result5").innerHTML =
+                "Keyboard key released!";
+        }
+    function keyPress() {
+    document.getElementById("result6").innerHTML =
+    "Character key pressed!";
+     }
+    function changeCourse() {
+     let course =
+     document.getElementById("course").value;
+    document.getElementById("result7").innerHTML =
+    "Selected Course: " + course;
+    }
+    function focusEvent(element) {
+    element.style.backgroundColor = "lightyellow";
+    document.getElementById("result8").innerHTML =
+    "Text box received focus!";
+     }function blurEvent(element) {
+     element.style.backgroundColor = "white";
+         document.getElementById("result9").innerHTML =
+    "Text box lost focus!";
+     }
+function submitForm() {
+    let name = document.getElementById("name").value;
+     document.getElementById("result10").innerHTML =
+     "Welcome " + name + "! Form submitted successfully.";
+     return false;
+    }
+
+</script>
+
+</body>
+</html>

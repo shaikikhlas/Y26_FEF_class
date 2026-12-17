@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online University Admission Portal</title>
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+  }
+  header, footer {
+    background: #2e7d32;
+    color: white;
+    padding: 10px;
+    text-align: center;
+  }
+  nav {
+    background: #e8f5e9;
+    padding: 10px;
+  }
+  nav a {
+    color: #2e7d32;
+    margin-right: 10px;
+  }
+  section {
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin-top: 8px;
+  }
+  input, select, button {
+    padding: 5px;
+    margin-top: 4px;
+  }
+  button {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  fieldset {
+    margin-top: 8px;
+  }
+</style>
+
+</head>
+<body>
+
+  <header>
+    <h1>KL University Admission Portal</h1>
+  </header>
+
+  <nav aria-label="Main menu">
+    <a href="#notices">Notifications</a> |
+    <a href="#eligibility">Eligibility</a> |
+    <a href="#apply">Apply</a>
+  </nav>
+
+  <main>
+    <section id="notices">
+      <h2>Admission Notifications</h2>
+      <article>
+        <h3>B.Tech Admissions 2027 Open</h3>
+        <p>Last date to apply: 30 April 2027.</p>
+      </article>
+    </section>
+
+  <section id="eligibility">
+      <h2>Eligibility Criteria</h2>
+      <p>Minimum 60% in 12th grade with Maths and Physics.</p>
+    </section>
+
+   <section id="apply">
+      <h2>Application Form</h2>
+
+  <form action="/submit" method="post" enctype="multipart/form-data">
+
+  <p>
+          <label for="name">Student Name:</label>
+          <input type="text" id="name" name="name" required>
+        </p>
+
+   <p>
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required>
+        </p>
+
+   <p>
+          <label for="dob">Date of Birth:</label>
+          <input type="date" id="dob" name="dob" required>
+        </p>
+
+  <fieldset>
+          <legend>Gender</legend>
+          <input type="radio" id="male" name="gender" value="male" required>
+          <label for="male">Male</label>
+          <input type="radio" id="female" name="gender" value="female">
+          <label for="female">Female</label>
+          <input type="radio" id="other" name="gender" value="other">
+          <label for="other">Other</label>
+        </fieldset>
+
+  <p>
+          <label for="course">Course:</label>
+          <select id="course" name="course" required>
+            <option value="">-- Select --</option>
+            <option value="btech">B.Tech</option>
+            <option value="bsc">B.Sc</option>
+            <option value="bba">BBA</option>
+          </select>
+        </p>
+
+  <p>
+          <label for="docs">Upload Documents (PDF only):</label>
+          <input type="file" id="docs" name="docs" accept=".pdf" multiple required>
+ </p>
+
+  <button type="submit">Submit Application</button>
+
+  </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>@ 2026 KL University. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
